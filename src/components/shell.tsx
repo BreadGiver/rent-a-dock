@@ -6,6 +6,7 @@ import { SignedIn, SignedOut, UserButton } from "@/lib/auth/gates";
 import { useCurrentUserState } from "@/lib/auth/use-current-user";
 import { ensureProfile, type Profile } from "@/lib/rent/api";
 import { emptySearch } from "@/lib/rent/catalog";
+import { Disclaimer } from "@/components/disclaimer";
 
 type HarborState = {
   profile: Profile | null;
@@ -109,6 +110,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
             <UserButton />
           </SignedIn>
           <p className="mt-4 text-xs text-muted">Hosts keep 85%. Fee is 15%.</p>
+          <Disclaimer className="mt-3 text-muted" />
         </div>
       </aside>
 
@@ -153,6 +155,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
               <Link to="/refer" className="hover:text-orange">Referral cards</Link>
             </div>
           </div>
+          <Disclaimer className="mt-8 max-w-3xl text-foam/70" />
         </footer>
 
         <nav className="dock fixed inset-x-0 bottom-0 z-40 border-t border-line bg-foam lg:hidden" aria-label="App">

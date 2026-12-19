@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { AMENITIES, CATEGORIES, PHOTOS, PLACES } from "@/lib/rent/catalog";
+import { Disclaimer } from "@/components/disclaimer";
 
 export type ListingDraft = {
   title: string;
@@ -7,6 +8,7 @@ export type ListingDraft = {
   description: string;
   place: string;
   region: string;
+  address: string;
   lat: number;
   lng: number;
   depthFt: number;
@@ -27,6 +29,7 @@ export const blankDraft: ListingDraft = {
   description: "",
   place: PLACES[0].place,
   region: PLACES[0].region,
+  address: "",
   lat: PLACES[0].lat,
   lng: PLACES[0].lng,
   depthFt: 6,
@@ -54,6 +57,7 @@ export function ListingForm({
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
   const picked = new Set(draft.amenities.split(" · ").filter(Boolean));
+  const dock = draft.category === "dock";
 
   function patch(partial: Partial<ListingDraft>) {
     setDraft((current) => ({ ...current, ...partial }));
@@ -126,6 +130,25 @@ export function ListingForm({
             Town
             <input className="field mt-1" value={draft.region} onChange={(e) => patch({ region: e.target.value })} required />
           </label>
+        </div>
+        <label className="mt-3 block text-sm font-semibold">
+          {dock ? "Street address of the dock or slip" : "Street address"}
+          <input
+            className="field mt-1"
+            value={draft.address}
+            autoComplete="street-address"
+            placeholder="123 River Road, Natchitoches, LA"
+            required={dock}
+            minLength={dock ? 8 : undefined}
+            onChange={(e) => patch({ address: e.target.value })}
+          />
+          <span className="mt-1 block text-xs font-normal text-muted">
+            {dock
+              ? "Required for docks and slips so renters can find the berth."
+              : "Where they meet you. Optional for boats and buoys."}
+          </span>
+        </label>
+        <div className="mt-3 grid gap-3 sm:grid-cols-2">
           <label className="text-sm font-semibold">
             Latitude
             <input className="field mt-1" type="number" step="0.0001" value={draft.lat} onChange={(e) => patch({ lat: Number(e.target.value) })} required />
@@ -214,6 +237,7 @@ export function ListingForm({
           <input type="checkbox" checked={draft.active} onChange={(e) => patch({ active: e.target.checked })} className="size-5" />
           Listing is open for requests
         </label>
+        <Disclaimer className="mt-5 text-muted" />
       </section>
 
       {error ? <p className="text-sm font-semibold text-orange">{error}</p> : null}

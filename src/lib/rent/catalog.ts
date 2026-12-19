@@ -53,6 +53,7 @@ export type Listing = {
   description: string;
   place: string;
   region: string;
+  address: string;
   lat: number;
   lng: number;
   depthFt: number;

@@ -6,6 +6,7 @@ import { getCalendar, getListing, getReviews, requestBooking } from "@/lib/rent/
 import { money, nightsBetween, quoteStay } from "@/lib/rent/pricing";
 import { Shell } from "@/components/shell";
 import { StayCalendar } from "@/components/stay-calendar";
+import { Disclaimer } from "@/components/disclaimer";
 
 export const Route = createFileRoute("/listing/$listingId")({
   component: ListingPage,
@@ -99,6 +100,7 @@ function ListingPage() {
           <p className="eyebrow mt-6">{categoryLabel(listing.category)}</p>
           <h1 className="mt-2 font-display text-4xl">{listing.title}</h1>
           <p className="mt-2 text-muted">{listing.place} · {listing.region}</p>
+          {listing.address ? <p className="mt-1 text-sm">{listing.address}</p> : null}
           <p className="mt-1 text-sm text-muted">
             {listing.reviewCount > 0 ? `${listing.rating.toFixed(1)} from ${listing.reviewCount} review${listing.reviewCount === 1 ? "" : "s"}` : "No reviews yet"}
           </p>
@@ -213,6 +215,7 @@ function ListingPage() {
             <button type="button" className="btn btn-primary mt-4 w-full" disabled={pending || !listing.active} onClick={() => void book()}>
               {pending ? "Placing hold…" : "Request to book"}
             </button>
+            <Disclaimer className="mt-4 text-muted" />
           </SignInGate>
         </aside>
       </div>

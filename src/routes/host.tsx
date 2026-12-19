@@ -78,7 +78,7 @@ function HostPage() {
               <img src={listing.photo} alt="" className="h-32 w-full rounded-2xl object-cover sm:w-48" />
               <div className="flex-1">
                 <p className="font-display text-2xl">{listing.title}</p>
-                <p className="text-sm text-muted">{listing.place} · {money(listing.dailyCents)} / night · {listing.active ? "Open" : "Paused"}</p>
+                <p className="text-sm text-muted">{listing.place}{listing.address ? ` · ${listing.address}` : ""} · {money(listing.dailyCents)} / night · {listing.active ? "Open" : "Paused"}</p>
                 <div className="mt-3 flex flex-wrap gap-2">
                   <Link to="/edit/$listingId" params={{ listingId: String(listing.id) }} className="btn btn-ghost">Edit</Link>
                   <button

@@ -15,6 +15,7 @@ const listingColumns = `
   l.description,
   l.place,
   l.region,
+  l.address,
   l.lat,
   l.lng,
   l.depth_ft as "depthFt",
@@ -94,7 +95,7 @@ export const searchListings = createServerFn({ method: "POST" })
       `select ${listingColumns} ${listingFrom}
        where l.active = true
          and ($1 = '' or l.category = $1)
-         and ($2 = '' or l.title ilike $3 or l.place ilike $3 or l.region ilike $3)
+         and ($2 = '' or l.title ilike $3 or l.place ilike $3 or l.region ilike $3 or l.address ilike $3)
          and l.depth_ft >= $4
          and l.length_ft >= $5
          and l.width_ft >= $6
@@ -235,6 +236,7 @@ const draftSchema = z.object({
   description: z.string().trim().min(20).max(2000),
   place: z.string().trim().min(2).max(60),
   region: z.string().trim().min(2).max(60),
+  address: z.string().trim().max(160).default(""),
   lat: z.coerce.number().min(-90).max(90),
   lng: z.coerce.number().min(-180).max(180),
   depthFt: z.coerce.number().int().min(0).max(80),
@@ -247,6 +249,9 @@ const draftSchema = z.object({
   monthlyDollars: z.coerce.number().min(0).max(200000).default(0),
   photo: z.string(),
   active: z.boolean().default(true),
+}).refine((data) => data.category !== "dock" || data.address.length >= 8, {
+  message: "Add the street address of the dock or slip.",
+  path: ["address"],
 });
 
 function dollars(n: number) {
@@ -263,11 +268,11 @@ export const createListing = createServerFn({ method: "POST" })
     const sql = await getSql();
     const rows = await sql.query<{ id: number }>(
       `insert into listings (
-         host_id, title, category, description, place, region, lat, lng,
+         host_id, title, category, description, place, region, address, lat, lng,
          depth_ft, length_ft, width_ft, amenities, rules,
          daily_cents, weekly_cents, monthly_cents, photo, active, sample
        ) values (
-         $1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,false
+         $1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,false
        ) returning id`,
       [
         context.userId,
@@ -276,6 +281,7 @@ export const createListing = createServerFn({ method: "POST" })
         data.description,
         data.place,
         data.region,
+        data.address,
         data.lat,
         data.lng,
         data.depthFt,
@@ -304,9 +310,9 @@ export const updateListing = createServerFn({ method: "POST" })
     const rows = await sql.query<{ id: number }>(
       `update listings set
          title = $3, category = $4, description = $5, place = $6, region = $7,
-         lat = $8, lng = $9, depth_ft = $10, length_ft = $11, width_ft = $12,
-         amenities = $13, rules = $14, daily_cents = $15, weekly_cents = $16,
-         monthly_cents = $17, photo = $18, active = $19
+         address = $8, lat = $9, lng = $10, depth_ft = $11, length_ft = $12, width_ft = $13,
+         amenities = $14, rules = $15, daily_cents = $16, weekly_cents = $17,
+         monthly_cents = $18, photo = $19, active = $20
        where id = $1 and host_id = $2
        returning id`,
       [
@@ -317,6 +323,7 @@ export const updateListing = createServerFn({ method: "POST" })
         data.description,
         data.place,
         data.region,
+        data.address,
         data.lat,
         data.lng,
         data.depthFt,

@@ -33,6 +33,7 @@ function EditListing() {
           description: listing.description,
           place: listing.place,
           region: listing.region,
+          address: listing.address,
           lat: listing.lat,
           lng: listing.lng,
           depthFt: listing.depthFt,
