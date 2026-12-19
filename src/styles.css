@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #0a2540;
+  --color-orange: #ff6b00;
+  --color-paper: #f3efe6;
+  --color-foam: #fffdf8;
+  --color-muted: #5c6b78;
+  --color-line: #e4dccf;
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background: var(--color-paper);
+    color: var(--color-navy);
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    min-height: 100%;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  a, button {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  input, select, textarea {
+    font: inherit;
+  }
+}
+
+@layer components {
+  .btn {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 999px;
+    padding: 0.5rem 1.25rem;
+    font-weight: 600;
+    transition: filter 180ms ease, background-color 180ms ease, opacity 180ms ease;
+  }
+  .btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+  .btn-primary {
+    background: var(--color-orange);
+    color: var(--color-navy);
+  }
+  .btn-primary:hover:not(:disabled) {
+    filter: brightness(0.95);
+  }
+  .btn-navy {
+    background: var(--color-navy);
+    color: var(--color-foam);
+  }
+  .btn-navy:hover:not(:disabled) {
+    filter: brightness(1.12);
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--color-navy);
+    border: 1px solid var(--color-line);
+  }
+  .btn-ghost:hover:not(:disabled) {
+    background: var(--color-paper);
+  }
+  .field {
+    width: 100%;
+    min-height: 2.75rem;
+    border-radius: 0.9rem;
+    border: 1px solid var(--color-line);
+    background: var(--color-foam);
+    padding: 0.55rem 0.85rem;
+    color: var(--color-navy);
+    outline: none;
+  }
+  .field:focus {
+    border-color: var(--color-navy);
+  }
+  .card {
+    border-radius: 1.5rem;
+    border: 1px solid var(--color-line);
+    background: var(--color-foam);
+  }
+  .eyebrow {
+    font-size: 0.75rem;
+    font-weight: 650;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-orange);
+  }
+  .safe-top {
+    padding-top: env(safe-area-inset-top);
+  }
+  .dock {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn {
+    transition: none;
+  }
+}
